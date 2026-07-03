@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Lock</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-title">
+        <span class="app-icon" aria-hidden="true">&#128274;</span>
+        <h1>Focus Lock</h1>
+      </div>
+      <button type="button" id="openOptionsBtn" class="link-btn" title="Open full settings">Options</button>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Quick block</h2>
+      <div id="quickAddList" class="quick-add-list"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Block a site</h2>
+      <div class="custom-add-row">
+        <input
+          type="text"
+          id="customHostname"
+          class="text-input"
+          placeholder="e.g. reddit.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" id="customAddBtn" class="primary-btn">Block</button>
+      </div>
+      <p id="customAddError" class="error-text" role="alert"></p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Currently blocked</h2>
+      <ul id="blockedList" class="blocked-list"></ul>
+      <p id="emptyState" class="empty-state">No sites blocked yet.</p>
+    </section>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

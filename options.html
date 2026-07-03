@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Lock — Settings</title>
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="page-title">
+        <span class="page-icon" aria-hidden="true">&#128274;</span>
+        <h1>Focus Lock</h1>
+      </div>
+      <p class="page-subtitle">Manage blocked sites and lock settings</p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2 class="card-title">Quick block</h2>
+        <p class="card-hint">One click blocks every domain for this site.</p>
+        <div id="quickAddList" class="quick-add-list"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Add a custom site</h2>
+        <div class="custom-add-row">
+          <input
+            type="text"
+            id="customHostname"
+            class="text-input"
+            placeholder="e.g. reddit.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" id="customAddBtn" class="primary-btn">Block</button>
+        </div>
+        <p id="customAddError" class="error-text" role="alert"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Currently blocked</h2>
+        <ul id="blockedList" class="blocked-list"></ul>
+        <p id="emptyState" class="empty-state">No sites blocked yet.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Lock settings</h2>
+        <p class="card-hint">
+          Default lock duration applied to newly blocked sites. Once a site is
+          blocked it cannot be removed until its own lock expires — changing
+          this value never affects sites already blocked.
+        </p>
+        <form id="settingsForm" class="settings-form">
+          <label class="settings-label" for="defaultLockMinutesInput">
+            Default lock duration (minutes)
+          </label>
+          <div class="settings-row">
+            <input
+              type="number"
+              id="defaultLockMinutesInput"
+              class="text-input number-input"
+              step="1"
+            />
+            <button type="submit" id="settingsSaveBtn" class="primary-btn">
+              Save
+            </button>
+          </div>
+          <p id="settingsMinHint" class="card-hint"></p>
+          <p id="settingsError" class="error-text" role="alert"></p>
+          <p id="settingsSuccess" class="success-text" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

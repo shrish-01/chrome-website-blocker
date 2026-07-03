@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Lock",
+  "version": "1.0.0",
+  "description": "Block distracting sites and lock yourself out of undoing it until the timer runs out.",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
